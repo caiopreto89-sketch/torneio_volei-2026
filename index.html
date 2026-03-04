@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscrição - Torneio Início - modalidade Volei 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        :root {
+            --primary-blue: #0ea5e9;
+            --accent-cyan: #22d3ee;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            /* Fundo moderno com gradiente sutil */
+            background-image: radial-gradient(circle at top right, #1e3a8a 0%, var(--bg-dark) 60%);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            /* Sombra suave e moderna */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 { 
+            text-align: center; 
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            margin-top: 0;
+            background: linear-gradient(to right, var(--accent-cyan), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .form-group { margin-bottom: 1.2rem; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 0.5rem; 
+            font-size: 0.85rem; 
+            font-weight: 600;
+            color: var(--accent-cyan); 
+        }
+
+        input, select {
+            width: 100%; 
+            padding: 0.9rem; 
+            border-radius: 8px; 
+            border: 1px solid #334155;
+            background-color: #0f172a; 
+            color: white; 
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+        }
+
+        button {
+            width: 100%; 
+            padding: 1.2rem;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-cyan));
+            color: #ffffff; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase; 
+            cursor: pointer; 
+            letter-spacing: 0.5px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
+        }
+
+        button:disabled { 
+            background: #475569;
+            color: #94a3b8;
+            cursor: not-allowed; 
+            transform: none;
+            box-shadow: none;
+        }
+
+        #protocoloResult { display: none; text-align: center; }
+        
+        .protocolo-box {
+            background: rgba(15, 23, 42, 0.6); 
+            padding: 1.5rem; 
+            border-radius: 12px;
+            border: 1px dashed var(--accent-cyan); 
+            margin: 1.5rem 0;
+        }
+        
+        .protocolo-numero { 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            color: var(--accent-cyan); 
+            letter-spacing: 2px;
+        }
+        
+        .btn-link {
+            background: none; 
+            border: none; 
+            color: var(--text-muted); 
+            font-size: 0.85rem;
+            text-decoration: underline;
+            box-shadow: none;
+            text-transform: none;
+            padding: 0.5rem;
+            margin-top: 0;
+        }
+        .btn-link:hover {
+            color: white;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="formContainer">
+        <h2>🏐 Torneio Início - modalidade Vôlei 2026</h2>
+        <form id="registrationForm">
+            <div class="form-group">
+                <label>Nome do Atleta</label>
+                <input type="text" id="nome" required placeholder="Seu nome completo">
+            </div>
+            <div class="form-group">
+                <label>Curso / Turma</label>
+                <input type="text" id="curso" required placeholder="Ex: Informática">
+            </div>
+            <div class="form-group">
+                <label>Turno</label>
+                <select id="periodo" required>
+                    <option value="">Selecione o período...</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noite">Noite</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Educador Responsável</label>
+                <input type="text" id="educador" required placeholder="Nome do professor">
+            </div>
+            <button type="submit" id="btnSubmit">Entrar em Quadra</button>
+        </form>
+    </div>
+
+    <div id="protocoloResult">
+        <h2>✅ Inscrição Confirmada!</h2>
+        <div class="protocolo-box">
+            <span class="protocolo-numero" id="numeroProtocolo"></span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">
+            Tire um print e apresente este código no dia do jogo.
+        </p>
+        <button class="btn-link" onclick="window.location.reload()">Fazer outra inscrição</button>
+    </div>
+</div>
+
+<script>
+    // URL do seu Script do Google
+    const APP_URL = "https://script.google.com/macros/s/AKfycbxogTy0NCvVSTtEovSk5OsThJFQUWDdKFujabEdwxIWogMG-nbxwJgsb_6Eobjs7s0Q/exec";
+    
+    document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('btnSubmit');
+        const nome = document.getElementById('nome').value.trim();
+        
+        btn.disabled = true;
+        btn.innerText = "Processando levantamento...";
+
+        // Protocolo atualizado para vôlei
+        const protocolo = "VOLLEY-" + Math.random().toString(36).substr(2, 4).toUpperCase();
+
+        const dados = {
+            nome: nome,
+            curso: document.getElementById('curso').value,
+            periodo: document.getElementById('periodo').value,
+            educador: document.getElementById('educador').value,
+            protocolo: protocolo
+        };
+
+        try {
+            const response = await fetch(APP_URL, {
+                method: 'POST',
+                body: JSON.stringify(data = dados)
+            });
+
+            const result = await response.text();
+
+            if (result === "DUPLICADO") {
+                alert("❌ ERRO: Este atleta já está inscrito!");
+                btn.disabled = false;
+                btn.innerText = "Entrar em Quadra";
+            } else {
+                // SUCESSO
+                document.getElementById('formContainer').style.display = 'none';
+                document.getElementById('protocoloResult').style.display = 'block';
+                document.getElementById('numeroProtocolo').innerText = protocolo;
+            }
+        } catch (err) {
+            alert("Erro de conexão com o placar. Tente novamente.");
+            btn.disabled = false;
+            btn.innerText = "Entrar em Quadra";
+        }
+    });
+</script>
+</body>
+</html>
